@@ -58,3 +58,49 @@ controlled artificial-censoring experiment, reduce next-day median forecast
 bias on in-stock days, and improve cost-sensitive replenishment? These are
 separate hypotheses; results that contradict them should remain in the report.
 A point model with lower MAE need not be the best stocking policy.
+
+## December 2026 follow-up: controlled ablation and decision baseline
+
+8. **Zhang, Chang, Chang et al., Training-label selection shapes the value of
+   stockout history in probabilistic retail sales forecasting** (Scientific
+   Reports, accepted article published December 2, 2026).
+   [DOI](https://doi.org/10.1038/s41598-026-81756-8).
+   Uses a crossed design contrasting stockout-history inputs and label
+   eligibility on the earlier FreshRetailNet-50K. StockSense adapts
+   the experimental *logic* using histogram gradient boosting on FreshRetailNet-LT:
+   all recorded versus stockout-free training labels × availability history
+   absent versus present. The model, target, horizon and data differ from the original study.
+   The observed interaction is small and inconclusive; this is not a
+   replication claim or the paper's probabilistic score.
+
+9. **Mora et al., From Prediction to Prescription in Inventory Analytics
+   with Demand-Aware Forecasting and Policy Backtesting** (Analytics,
+   December 7, 2026). [DOI](https://doi.org/10.3390/analytics5040060).
+   Separates prediction performance from inventory policy outcomes and
+   examines operating constraints and service sensitivities. Motivates
+   a matched raw/recovered Q80 comparison and cost sensitivity under
+   fixed order quantities. Their medical inventory case is a different domain.
+
+10. **Capacity-censored demand forecasting for inventory decisions**
+    (International Journal of Production Economics, ScienceDirect).
+    [Publisher abstract](https://www.sciencedirect.com/science/article/pii/S0925527326004020).
+    Evaluates capacity-informed forecast correction on FreshRetailNet-LT under
+    controlled capacity policies. Its emphasis on identifiable distribution
+    support cautions against extrapolating demand tails. StockSense does not
+    implement P-SCOPE: hourly flags alone do not reveal stocking capacities,
+    and the controlled experiment masks hourly sales rather than simulating
+    their four capacity policies.
+
+## Research-to-experiment map
+
+| Hypothesis | Motivation | Implemented comparison |
+|---|---|---|
+| H1 | Azar; capacity-censoring study | Historical prior vs masked recorded sales |
+| H2 | Azar; Zhang et al. | Recovered vs raw median MAE |
+| H3 | Lei & Wagner; Mora et al. | Recovered vs raw median newsvendor cost |
+| H4 | Ye et al.; Mora et al. | Recovered Q80 vs raw Q80 cost |
+| H5 | Zhang et al. (Dec 2) | 2×2 label-selection/history interaction |
+
+See the computed [hypotheses report](../reports/hypotheses.md) for design,
+effect sizes and interval-based decisions. These were formalized after the
+initial holdout inspection, so the extension is exploratory, not preregistered.

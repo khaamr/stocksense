@@ -36,7 +36,7 @@ next-day forecasts and a replenishment target at city-store-product granularity.
    Code treats encoded IDs as numeric splits, a compact baseline rather than
    optimal categorical encoding.
 5. Compare seasonal naive (lag 7), raw-sales histogram gradient boosting,
-   recovered-demand histogram gradient boosting, and quantile regression.
+   recovered-demand histogram gradient boosting, and matched raw/recovered quantile regression.
 6. Estimate recovery error by masking hours of in-stock holdout daily records
    with empirical pre-holdout stockout masks. Compare no correction, inverse
    availability and historical-prior recovery to the original hourly sales sum.
@@ -52,7 +52,7 @@ next-day forecasts and a replenishment target at city-store-product granularity.
 - On days without observed operating-hours stockouts: WAPE, MAE, signed bias,
   pinball loss and empirical quantile coverage. Compare point forecasts separately
   from cost-oriented quantile predictions.
-- Report paired store-cluster bootstrap 95% CI for recovered-minus-raw MAE.
+- Report five paired store-cluster bootstrap contrasts, 10,000 replicates, with 95% marginal and 99% Bonferroni intervals. See reports/hypotheses.md.
 - For decisions: fill rate, excess, shortage and mean asymmetric cost. Avoid
   claiming stockout-day latent truth or real business savings.
 - Segment errors for planned promo vs regular, location, category and short
@@ -67,8 +67,7 @@ next-day forecasts and a replenishment target at city-store-product granularity.
 Public parquet → validation → SQL features → global ML → daily forecast →
 C++ policy evaluation → monitoring report.
 
-Airflow DAG demonstrates orchestration. PySpark script validates and partitions
-full source data into parquet; can read/write HDFS URIs on a configured cluster.
+Five-stage Airflow DAG orchestrates preparation, SQL/PySpark features, training, hypotheses and report figures. PySpark uses the same point-in-time SQL query translated to Spark SQL; parity is checked against SQLite on the local panel. Hadoop-compatible parquet ingestion and HDFS URIs are supported on a configured cluster.
 Neither Spark nor Airflow is needed for the local small experiment. Notebook is
 compatible with JupyterHub. Local batch artifacts stand in for deployment, not
 a live service. No cluster or real warehouse data is required.

@@ -1,0 +1,9 @@
+{
+  "python_core_tests": {"passed": 6, "total": 6},
+  "pyspark": {"version": "4.0.5", "spark_sql_sqlite_parity": true, "rows": 64116, "columns": 24},
+  "hadoop": {"version": "3.4.1", "filesystem": "file:///", "hdfs_cluster_tested": false},
+  "airflow": {"version": "2.11.0", "local_metadata_db_migrated": true, "dag_loaded": true, "render_figures_task": "SUCCESS", "full_scheduled_dag_tested": false},
+  "cpp17": {"numpy_reference_parity": true},
+  "github_actions": {"workflow_defined": true, "remote_ci_run": false},
+  "jupyterhub": {"compatible_notebook": true, "live_hub_tested": false}
+}

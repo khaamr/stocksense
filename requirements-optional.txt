@@ -1,3 +1,4 @@
-pyspark>=3.5,<5
-apache-airflow>=2.10,<3
+pyspark>=4.0,<4.1
+apache-airflow==2.11.0
 jupyterlab>=4,<5
+jupyterhub>=5,<6

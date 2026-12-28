@@ -27,13 +27,23 @@ def feature_stage(artifacts):
     build_features(data).to_parquet(artifacts / "features.parquet", index=False)
 
 
+
+def select_policy(folds):
+    validation = folds[:-1]
+    names = list(validation[0]["inventory_proxy"])
+    costs = {name: sum(f["inventory_proxy"][name]["mean_cost"] * f["clean_rows"]
+                       for f in validation) / sum(f["clean_rows"] for f in validation)
+             for name in names}
+    return {"criterion": "row-weighted mean simulated cost on validation folds only",
+            "policy": min(costs, key=costs.get), "validation_costs": costs}
+
 def train_stage(config, artifacts):
     f = pd.read_parquet(artifacts / "features.parquet")
     data = pd.read_parquet(artifacts / "sample.parquet")
     exe = compile_simulator()
     q = config["understock_cost"] / (config["understock_cost"] + config["overstock_cost"])
-    names = ["seasonal", "raw", "recovered", "quantile"]
-    folds, all_slices = [], []
+    names = ["seasonal", "raw", "recovered", "raw_quantile", "quantile"]
+    folds = []
     for start in config["validation_starts"] + [config["test_start"]]:
         end = (pd.Timestamp(start) + pd.Timedelta(days=config["horizon_days"])).strftime("%Y-%m-%d")
         train, test = f[f.dt < start], f[(f.dt >= start) & (f.dt < end)]
@@ -42,7 +52,7 @@ def train_stage(config, artifacts):
         clean = predicted[predicted.stock_hour6_22_cnt == 0]
         if clean.empty:
             raise ValueError(f"no uncensored evaluation rows for {start}")
-        score = {name: metrics(clean.sale_amount, clean[name], q if name == "quantile" else .5)
+        score = {name: metrics(clean.sale_amount, clean[name], q if "quantile" in name else .5)
                  for name in names}
         inventory = {name: evaluate(exe, clean[name], clean.sale_amount,
                                     config["understock_cost"], config["overstock_cost"])
@@ -67,7 +77,6 @@ def train_stage(config, artifacts):
             clean["abs_error"] = abs(clean.recovered - clean.sale_amount)
             clean.sort_values("abs_error", ascending=False).head(30).to_csv(
                 artifacts / "largest_errors.csv", index=False)
-            all_slices = slices
             interval = store_bootstrap(clean, config["seed"])
             censoring = artificial_censoring(data, f, start, config["seed"])
     result = {
@@ -79,7 +88,8 @@ def train_stage(config, artifacts):
         "sample": {"rows": len(data), "series": data[["city_id", "store_id", "product_id"]].drop_duplicates().shape[0],
                    "start": data.dt.min(), "end": data.dt.max(),
                    "stockout_day_share": float((data.stock_hour6_22_cnt > 0).mean())},
-        "folds": folds, "test_recovered_minus_raw_mae_store_bootstrap_95": interval,
+        "folds": folds, "validation_policy_selection": select_policy(folds),
+        "test_recovered_minus_raw_mae_store_bootstrap_95": interval,
         "artificial_censoring": censoring,
         "notes": ["Forecasts are next-day forecasts with daily history updates, not a 7-day fixed-origin forecast.",
                   "Metrics and inventory simulation use operating-hours in-stock observations; normalized sales are not actual unit counts.",

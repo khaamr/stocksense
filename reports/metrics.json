@@ -71,6 +71,14 @@
           "pinball": 0.25089481916492873,
           "coverage": 0.5945045795170691
         },
+        "raw_quantile": {
+          "n": 1201,
+          "mae": 0.5343204212561372,
+          "wape": 0.2807796606890782,
+          "bias": 0.130143619989894,
+          "pinball": 0.19286167309923857,
+          "coverage": 0.7027477102414654
+        },
         "quantile": {
           "n": 1201,
           "mae": 0.742783210789097,
@@ -101,6 +109,13 @@
           "excess": 343.605691791,
           "shortage": 259.043663845,
           "mean_cost": 1.148859573
+        },
+        "raw_quantile": {
+          "rows": 1201,
+          "fill_rate": 0.92468197965,
+          "excess": 469.580318914,
+          "shortage": 172.138507011,
+          "mean_cost": 0.964308365494
         },
         "quantile": {
           "rows": 1201,
@@ -142,6 +157,14 @@
           "pinball": 0.25166539711145036,
           "coverage": 0.6815519765739385
         },
+        "raw_quantile": {
+          "n": 1366,
+          "mae": 0.5614611572611837,
+          "wape": 0.28273914426451785,
+          "bias": 0.1857271688762351,
+          "pinball": 0.17008591556844158,
+          "coverage": 0.7562225475841874
+        },
         "quantile": {
           "n": 1366,
           "mae": 0.8199555776336624,
@@ -172,6 +195,13 @@
           "excess": 494.826571185,
           "shortage": 192.723293705,
           "mean_cost": 0.926588393854
+        },
+        "raw_quantile": {
+          "rows": 1366,
+          "fill_rate": 0.951494012307,
+          "excess": 635.378986648,
+          "shortage": 131.576954169,
+          "mean_cost": 0.850429577836
         },
         "quantile": {
           "rows": 1366,
@@ -213,6 +243,14 @@
           "pinball": 0.2506549120315824,
           "coverage": 0.6853295535081503
         },
+        "raw_quantile": {
+          "n": 1411,
+          "mae": 0.5685849757621575,
+          "wape": 0.2920449249370531,
+          "bias": 0.19994790353450126,
+          "pinball": 0.16750835895704838,
+          "coverage": 0.7554925584691708
+        },
         "quantile": {
           "n": 1411,
           "mae": 0.8142214073649455,
@@ -243,6 +281,13 @@
           "excess": 529.282187264,
           "shortage": 178.065974475,
           "mean_cost": 0.87990509225
+        },
+        "raw_quantile": {
+          "rows": 1411,
+          "fill_rate": 0.953951489305,
+          "excess": 675.774043577,
+          "shortage": 126.499357197,
+          "mean_cost": 0.837541794731
         },
         "quantile": {
           "rows": 1411,
@@ -290,5 +335,16 @@
     "Metrics and inventory simulation use operating-hours in-stock observations; normalized sales are not actual unit counts.",
     "Artificial censoring is a controlled sensitivity test; real latent demand remains unknown.",
     "Promo and activity flags are assumed known by the forecast cutoff."
-  ]
+  ],
+  "validation_policy_selection": {
+    "criterion": "row-weighted mean simulated cost on validation folds only",
+    "policy": "raw_quantile",
+    "validation_costs": {
+      "seasonal": 1.9123420335007169,
+      "raw": 1.499099192150752,
+      "recovered": 1.030580480396402,
+      "raw_quantile": 0.9037090573752513,
+      "quantile": 0.9440427424040214
+    }
+  }
 }

@@ -1,0 +1,181 @@
+{
+  "scope": "exploratory follow-up analysis of the already-inspected official holdout",
+  "method": "paired row-weighted percentile bootstrap, clusters = city/store, 10000 replicates; 99% Bonferroni intervals across five contrasts",
+  "tests": {
+    "h1": {
+      "estimate": -0.34107872799675515,
+      "ci95": [
+        -0.3860960946202054,
+        -0.29795343914124567
+      ],
+      "ci_familywise": [
+        -0.39980026752765424,
+        -0.28385998609352614
+      ],
+      "stores": 307,
+      "rows": 1411,
+      "hypothesis": "Historical-prior recovery reduces masked reconstruction MAE",
+      "direction": "negative",
+      "normalization_baseline": 0.6493167965981573,
+      "relative_to_baseline": -0.5252886261124068,
+      "status": "supported"
+    },
+    "h2": {
+      "estimate": 0.023145319927897597,
+      "ci95": [
+        -0.0026830446350913583,
+        0.048362233551389695
+      ],
+      "ci_familywise": [
+        -0.011380464502375037,
+        0.055276186181908465
+      ],
+      "stores": 307,
+      "rows": 1411,
+      "hypothesis": "Recovered median reduces next-day MAE versus raw median",
+      "direction": "negative",
+      "normalization_baseline": 0.47816450413526723,
+      "relative_to_baseline": 0.04840451294006979,
+      "status": "inconclusive"
+    },
+    "h3": {
+      "estimate": -0.4713932782388913,
+      "ci95": [
+        -0.5606672801037373,
+        -0.388896331979317
+      ],
+      "ci_familywise": [
+        -0.5923111815380209,
+        -0.365276898638827
+      ],
+      "stores": 307,
+      "rows": 1411,
+      "hypothesis": "Recovered median reduces asymmetric inventory cost versus raw median",
+      "direction": "negative",
+      "normalization_baseline": 1.3512983705194281,
+      "relative_to_baseline": -0.3488447026378723,
+      "status": "supported"
+    },
+    "h4": {
+      "estimate": 0.07476656664116905,
+      "ci95": [
+        0.032685563165626715,
+        0.11385607858397144
+      ],
+      "ci_familywise": [
+        0.020837862111942988,
+        0.12557468020366774
+      ],
+      "stores": 307,
+      "rows": 1411,
+      "hypothesis": "Recovered Q80 reduces inventory cost versus raw Q80",
+      "direction": "negative",
+      "normalization_baseline": 0.837541794785242,
+      "relative_to_baseline": 0.0892690575045754,
+      "status": "opposite"
+    },
+    "h5": {
+      "estimate": 0.002557439309156467,
+      "ci95": [
+        -0.0057022389996475775,
+        0.01088335652751838
+      ],
+      "ci_familywise": [
+        -0.008863118247775467,
+        0.013323683205146613
+      ],
+      "stores": 307,
+      "rows": 1411,
+      "hypothesis": "Stockout history's MAE effect depends on training-label selection",
+      "direction": "two-sided",
+      "normalization_baseline": 0.4893959827631067,
+      "relative_to_baseline": 0.005225705562022158,
+      "status": "inconclusive"
+    }
+  },
+  "recovery_by_mask": [
+    {
+      "cohort": "All stockout masks",
+      "n": 1411,
+      "uncorrected": 0.6493167965981573,
+      "availability_ratio": 0.5602380200003162,
+      "historical_prior": 0.3082380686014022
+    },
+    {
+      "cohort": "1\u20134 hours",
+      "n": 426,
+      "uncorrected": 0.1601643192488263,
+      "availability_ratio": 0.2549011694096201,
+      "historical_prior": 0.21511241981557871
+    },
+    {
+      "cohort": "5\u20138 hours",
+      "n": 566,
+      "uncorrected": 0.5283833922261484,
+      "availability_ratio": 0.4498965092622337,
+      "historical_prior": 0.3154506172521604
+    },
+    {
+      "cohort": "9\u201316 hours",
+      "n": 419,
+      "uncorrected": 1.3100023866348451,
+      "availability_ratio": 1.0197291737697465,
+      "historical_prior": 0.3931765503351295
+    }
+  ],
+  "factorial": {
+    "all_without": {
+      "mae": 0.4893959827631067,
+      "wape": 0.25137071703128055
+    },
+    "all_with": {
+      "mae": 0.48157163001203634,
+      "wape": 0.24735185862088316
+    },
+    "clean_without": {
+      "mae": 0.4467034888419894,
+      "wape": 0.22944237436648288
+    },
+    "clean_with": {
+      "mae": 0.4414365754000755,
+      "wape": 0.2267371053102053
+    }
+  },
+  "cost_sensitivity_fixed_orders": [
+    {
+      "shortage_to_excess": 1,
+      "raw": 0.47816450413526723,
+      "recovered": 0.5013098240631648,
+      "raw_quantile": 0.5685849757621575,
+      "quantile": 0.8142214073649455
+    },
+    {
+      "shortage_to_excess": 2,
+      "raw": 0.7692091262633209,
+      "recovered": 0.6275082468022888,
+      "raw_quantile": 0.6582372487698523,
+      "quantile": 0.8469170587187672
+    },
+    {
+      "shortage_to_excess": 4,
+      "raw": 1.3512983705194281,
+      "recovered": 0.8799050922805368,
+      "raw_quantile": 0.837541794785242,
+      "quantile": 0.9123083614264109
+    },
+    {
+      "shortage_to_excess": 8,
+      "raw": 2.5154768590316423,
+      "recovered": 1.384698783237033,
+      "raw_quantile": 1.1961508868160213,
+      "quantile": 1.0430909668416983
+    }
+  ],
+  "limitations": [
+    "Synthetic masks are a controlled reconstruction test, not truth for organic stockouts.",
+    "The hypotheses were formalized after the initial holdout inspection, so inference is exploratory.",
+    "Unobserved cross-store dependence and systematic censoring are not captured by store-cluster bootstrap.",
+    "The factorial holds features fixed except stockout history and label selection; models predict observed sales, not latent demand.",
+    "Cost sensitivity changes assumed costs, not the previously generated order quantities."
+  ]
+}

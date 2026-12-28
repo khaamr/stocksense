@@ -11,6 +11,7 @@ def fit(train, config):
         "raw": (raw_features, "sale_amount", "absolute_error", None),
         "recovered": (recovered_features, "recovered_demand", "absolute_error", None),
         "quantile": (recovered_features, "recovered_demand", "quantile", quantile),
+        "raw_quantile": (raw_features, "sale_amount", "quantile", quantile),
     }
     models = {}
     for name, (features, target, loss, q) in specs.items():
@@ -61,13 +62,13 @@ def store_bootstrap(rows, seed, reps=1000):
     return np.quantile(stats[:, 0] / stats[:, 1], [0.025, 0.975]).tolist()
 
 
-def artificial_censoring(data, features, cutoff, seed):
+def censoring_pairs(data, features, cutoff, seed):
     keys = ["city_id", "store_id", "product_id", "dt"]
     history = data[(data.dt < cutoff) & (data.stock_hour6_22_cnt > 0)]
     holdout = data[(data.dt >= cutoff) & (data.stock_hour6_22_cnt == 0)]
     holdout = holdout.merge(features[keys + ["prior"]], on=keys, validate="one_to_one")
     if len(history) == 0 or len(holdout) == 0:
-        return {"n": 0}
+        return pd.DataFrame()
     rng = np.random.default_rng(seed)
     masks = np.stack(history.hours_stock_status.to_numpy())[rng.integers(0, len(history), len(holdout))]
     masks[:, :6] = 0
@@ -78,6 +79,15 @@ def artificial_censoring(data, features, cutoff, seed):
     fraction = masks.sum(axis=1) / 16
     recovered = observed + fraction * holdout.prior.to_numpy()
     ratio = observed / np.maximum(1 - fraction, 0.25)
-    return {"n": len(truth), "uncorrected": metrics(truth, observed),
-            "availability_ratio": metrics(truth, ratio),
-            "historical_prior": metrics(truth, recovered)}
+    return holdout[keys].assign(truth=truth, uncorrected=observed,
+                                availability_ratio=ratio, historical_prior=recovered,
+                                stockout_fraction=fraction)
+
+
+def artificial_censoring(data, features, cutoff, seed):
+    pairs = censoring_pairs(data, features, cutoff, seed)
+    if pairs.empty:
+        return {"n": 0}
+    return {"n": len(pairs), **{name: metrics(pairs.truth, pairs[name])
+            for name in ("uncorrected", "availability_ratio", "historical_prior")}}
+
