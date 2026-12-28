@@ -1,0 +1,294 @@
+{
+  "status": "real-data backtest",
+  "data": {
+    "train": {
+      "url": "https://huggingface.co/api/datasets/Dingdong-Inc/FreshRetailNet-LT/parquet/default/train/0.parquet",
+      "sha256": "e744c537ed16a8254c50f8456de7c5614866d4d8b6787e3cc3b67be02ea2f1e3",
+      "rows": 7869549
+    },
+    "eval": {
+      "url": "https://huggingface.co/api/datasets/Dingdong-Inc/FreshRetailNet-LT/parquet/default/eval/0.parquet",
+      "sha256": "370ca7f995d2a059744e1659eb681e60db694bec2f80a84252426afdd2b6d626",
+      "rows": 70000
+    }
+  },
+  "config": {
+    "seed": 42,
+    "sample_series": 400,
+    "history_start": "2025-01-01",
+    "validation_starts": [
+      "2025-06-30",
+      "2025-07-07"
+    ],
+    "test_start": "2025-07-14",
+    "horizon_days": 7,
+    "understock_cost": 4.0,
+    "overstock_cost": 1.0,
+    "max_iter": 100
+  },
+  "environments": {
+    "python": "3.12.16",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  },
+  "sample": {
+    "rows": 64116,
+    "series": 400,
+    "start": "2025-01-01",
+    "end": "2025-07-20",
+    "stockout_day_share": 0.4934805664732672
+  },
+  "folds": [
+    {
+      "start": "2025-06-30",
+      "end_exclusive": "2025-07-07",
+      "train_rows": 55716,
+      "forecast_rows": 2800,
+      "clean_rows": 1201,
+      "forecast_metrics": {
+        "seasonal": {
+          "n": 1201,
+          "mae": 0.6497793505412156,
+          "wape": 0.34145209187180503,
+          "bias": -0.13334958076805442,
+          "pinball": 0.3248896752706078,
+          "coverage": 0.43963363863447125
+        },
+        "raw": {
+          "n": 1201,
+          "mae": 0.5130219091601013,
+          "wape": 0.2695875206143112,
+          "bias": -0.1260861320101004,
+          "pinball": 0.25651095458005063,
+          "coverage": 0.4013322231473772
+        },
+        "recovered": {
+          "n": 1201,
+          "mae": 0.5017896383298575,
+          "wape": 0.26368508255089335,
+          "bias": 0.03699953399253218,
+          "pinball": 0.25089481916492873,
+          "coverage": 0.5945045795170691
+        },
+        "quantile": {
+          "n": 1201,
+          "mae": 0.742783210789097,
+          "wape": 0.3903246246898171,
+          "bias": 0.3118648549177061,
+          "pinball": 0.19334905034017386,
+          "coverage": 0.8626144879267277
+        }
+      },
+      "inventory_proxy": {
+        "seasonal": {
+          "rows": 1201,
+          "fill_rate": 0.76259916368,
+          "excess": 237.808,
+          "shortage": 542.577,
+          "mean_cost": 2.00509242298
+        },
+        "raw": {
+          "rows": 1201,
+          "fill_rate": 0.802163173687,
+          "excess": 163.985422568,
+          "shortage": 452.153890333,
+          "mean_cost": 1.64246543206
+        },
+        "recovered": {
+          "rows": 1201,
+          "fill_rate": 0.886657225721,
+          "excess": 343.605691791,
+          "shortage": 259.043663845,
+          "mean_cost": 1.148859573
+        },
+        "quantile": {
+          "rows": 1201,
+          "fill_rate": 0.960770115114,
+          "excess": 802.423165767,
+          "shortage": 89.659470379,
+          "mean_cost": 0.966745251693
+        }
+      }
+    },
+    {
+      "start": "2025-07-07",
+      "end_exclusive": "2025-07-14",
+      "train_rows": 58516,
+      "forecast_rows": 2800,
+      "clean_rows": 1366,
+      "forecast_metrics": {
+        "seasonal": {
+          "n": 1366,
+          "mae": 0.6457686676427526,
+          "wape": 0.32519450031556535,
+          "bias": -0.07264048555772486,
+          "pinball": 0.3228843338213763,
+          "coverage": 0.4882869692532943
+        },
+        "raw": {
+          "n": 1366,
+          "mae": 0.4767513763494403,
+          "wape": 0.2400812138697362,
+          "bias": -0.06082268475550493,
+          "pinball": 0.23837568817472016,
+          "coverage": 0.4472913616398243
+        },
+        "recovered": {
+          "n": 1366,
+          "mae": 0.5033307942229007,
+          "wape": 0.2534660077551222,
+          "bias": 0.1113707028105081,
+          "pinball": 0.25166539711145036,
+          "coverage": 0.6815519765739385
+        },
+        "quantile": {
+          "n": 1366,
+          "mae": 0.8199555776336624,
+          "wape": 0.41291108985338854,
+          "bias": 0.37795378618085523,
+          "pinball": 0.18481649670177297,
+          "coverage": 0.9011713030746705
+        }
+      },
+      "inventory_proxy": {
+        "seasonal": {
+          "rows": 1366,
+          "fill_rate": 0.801082507063,
+          "excess": 342.538,
+          "shortage": 539.582,
+          "mean_cost": 1.83079502196
+        },
+        "raw": {
+          "rows": 1366,
+          "fill_rate": 0.849548050689,
+          "excess": 243.127625998,
+          "shortage": 408.114754087,
+          "mean_cost": 1.37305025062
+        },
+        "recovered": {
+          "rows": 1366,
+          "fill_rate": 0.928952347531,
+          "excess": 494.826571185,
+          "shortage": 192.723293705,
+          "mean_cost": 0.926588393854
+        },
+        "quantile": {
+          "rows": 1366,
+          "fill_rate": 0.982521348164,
+          "excess": 1072.6468679,
+          "shortage": 47.412451142,
+          "mean_cost": 0.924082483505
+        }
+      }
+    },
+    {
+      "start": "2025-07-14",
+      "end_exclusive": "2025-07-21",
+      "train_rows": 61316,
+      "forecast_rows": 2800,
+      "clean_rows": 1411,
+      "forecast_metrics": {
+        "seasonal": {
+          "n": 1411,
+          "mae": 0.6347710843373494,
+          "wape": 0.32604040131207984,
+          "bias": -0.05599964180265001,
+          "pinball": 0.3173855421686747,
+          "coverage": 0.5060240963855421
+        },
+        "raw": {
+          "n": 1411,
+          "mae": 0.47816450413526723,
+          "wape": 0.24560184083401088,
+          "bias": -0.05337934384743466,
+          "pinball": 0.23908225206763362,
+          "coverage": 0.4620836286321758
+        },
+        "recovered": {
+          "n": 1411,
+          "mae": 0.5013098240631648,
+          "wape": 0.25749007831676574,
+          "bias": 0.12785032184371076,
+          "pinball": 0.2506549120315824,
+          "coverage": 0.6853295535081503
+        },
+        "quantile": {
+          "n": 1411,
+          "mae": 0.8142214073649455,
+          "wape": 0.4182122988341252,
+          "bias": 0.38462506226462,
+          "pinball": 0.18246167228528218,
+          "coverage": 0.9036144578313253
+        }
+      },
+      "inventory_proxy": {
+        "seasonal": {
+          "rows": 1411,
+          "fill_rate": 0.808979978443,
+          "excess": 370.913,
+          "shortage": 524.749,
+          "mean_cost": 1.75046704465
+        },
+        "raw": {
+          "rows": 1411,
+          "fill_rate": 0.85050940766,
+          "excess": 264.026153523,
+          "shortage": 410.663961821,
+          "mean_cost": 1.35129837052
+        },
+        "recovered": {
+          "rows": 1411,
+          "fill_rate": 0.935180121767,
+          "excess": 529.282187264,
+          "shortage": 178.065974475,
+          "mean_cost": 0.87990509225
+        },
+        "quantile": {
+          "rows": 1411,
+          "fill_rate": 0.983206381715,
+          "excess": 1102.73284171,
+          "shortage": 46.13356406,
+          "mean_cost": 0.912308361414
+        }
+      }
+    }
+  ],
+  "test_recovered_minus_raw_mae_store_bootstrap_95": [
+    -0.0013649849635045978,
+    0.046973316569426535
+  ],
+  "artificial_censoring": {
+    "n": 1411,
+    "uncorrected": {
+      "n": 1411,
+      "mae": 0.6493167965981573,
+      "wape": 0.33351158262437075,
+      "bias": -0.33351158262437075,
+      "pinball": 0.32465839829907867,
+      "coverage": 0.12756909992912827
+    },
+    "availability_ratio": {
+      "n": 1411,
+      "mae": 0.5602380200003162,
+      "wape": 0.287757639530589,
+      "bias": 0.08772723716091042,
+      "pinball": 0.2801190100001581,
+      "coverage": 0.7165131112686038
+    },
+    "historical_prior": {
+      "n": 1411,
+      "mae": 0.3082380686014022,
+      "wape": 0.15832174159504062,
+      "bias": 0.08333492667294327,
+      "pinball": 0.1541190343007011,
+      "coverage": 0.7200566973777462
+    }
+  },
+  "notes": [
+    "Forecasts are next-day forecasts with daily history updates, not a 7-day fixed-origin forecast.",
+    "Metrics and inventory simulation use operating-hours in-stock observations; normalized sales are not actual unit counts.",
+    "Artificial censoring is a controlled sensitivity test; real latent demand remains unknown.",
+    "Promo and activity flags are assumed known by the forecast cutoff."
+  ]
+}

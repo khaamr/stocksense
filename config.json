@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "sample_series": 400,
+  "history_start": "2025-01-01",
+  "validation_starts": ["2025-06-30", "2025-07-07"],
+  "test_start": "2025-07-14",
+  "horizon_days": 7,
+  "understock_cost": 4.0,
+  "overstock_cost": 1.0,
+  "max_iter": 100
+}
