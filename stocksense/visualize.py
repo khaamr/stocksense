@@ -33,13 +33,16 @@ plt.rcParams.update({
     "axes.spines.left": False,
     "axes.spines.bottom": False,
     "svg.fonttype": "none",
+    "svg.hashsalt": "stocksense",
 })
 
 
 def save(fig, output, filename):
     output.mkdir(parents=True, exist_ok=True)
     fig.savefig(output / f"{filename}.png", dpi=180, bbox_inches="tight", pad_inches=.18)
-    fig.savefig(output / f"{filename}.svg", bbox_inches="tight", pad_inches=.18)
+    svg_path = output / f"{filename}.svg"
+    fig.savefig(svg_path, bbox_inches="tight", pad_inches=.18, metadata={"Date": None})
+    svg_path.write_text("\n".join(line.rstrip() for line in svg_path.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 
@@ -95,7 +98,7 @@ def forest(tests, output):
     fig, ax = plt.subplots(figsize=(8.9, 4.65))
     fig.subplots_adjust(left=.34, right=.92, top=.73, bottom=.16)
     fig.text(.028, .95, "Hypotheses: effect size and uncertainty", fontsize=16, fontweight="semibold", va="top")
-    fig.text(.028, .87, "Paired store-cluster bootstrap · 99% Bonferroni intervals · exploratory holdout analysis",
+    fig.text(.028, .87, "Paired store-cluster bootstrap, 99% Bonferroni intervals (exploratory holdout)",
              fontsize=9.2, color=muted, va="top")
     results = list(tests.values())
     fig.legend(handles=[Line2D([0], [0], marker="o", linestyle="", color=burgundy, label="Supports directional hypothesis"),
@@ -138,30 +141,30 @@ def render(metrics_path, hypotheses_path, output):
     dumbbell([f"{r['cohort'].replace('All stockout masks', 'All masks')}  (n={r['n']:,})" for r in cohorts],
              [r["uncorrected"] for r in cohorts], [r["historical_prior"] for r in cohorts],
              "Recovering hidden demand", "Actual hourly sales with empirical artificial stockout masks",
-             ("Uncorrected sales", "Historical-prior recovery"), "MAE · lower is better", output,
+             ("Uncorrected sales", "Historical-prior recovery"), "MAE (lower is better)", output,
              "demand_recovery", number, (0, max(r["uncorrected"] for r in cohorts) * 1.22))
     folds = metric["folds"]
     labels = ["Validation 1", "Validation 2", "Official holdout"]
     dumbbell(labels, [f["forecast_metrics"]["raw"]["wape"] for f in folds],
              [f["forecast_metrics"]["recovered"]["wape"] for f in folds],
-             "Does recovery improve forecast accuracy?", "Next-day forecasts · in-stock evaluation rows · rolling weeks",
-             pair_legend, "WAPE · lower is better · zoomed axis", output, "forecast_accuracy", percent, (.19, .32))
-    dumbbell(labels + ["Holdout · Q80"],
+             "Does recovery improve forecast accuracy?", "Next-day forecasts, in-stock evaluation rows, rolling weeks",
+             pair_legend, "WAPE (lower is better; zoomed axis)", output, "forecast_accuracy", percent, (.19, .32))
+    dumbbell(labels + ["Holdout (Q80)"],
              [f["inventory_proxy"]["raw"]["mean_cost"] for f in folds] + [folds[-1]["inventory_proxy"]["raw_quantile"]["mean_cost"]],
              [f["inventory_proxy"]["recovered"]["mean_cost"] for f in folds] + [folds[-1]["inventory_proxy"]["quantile"]["mean_cost"]],
-             "Forecasts become replenishment decisions", "Single-period cost proxy · shortage penalty 4× excess penalty",
-             pair_legend, "Mean simulated asymmetric cost · lower is better", output, "inventory_cost", number, (0, 2.1))
+             "Forecasts become replenishment decisions", "Single-period cost proxy (shortage penalty 4× excess penalty)",
+             pair_legend, "Mean simulated asymmetric cost (lower is better)", output, "inventory_cost", number, (0, 2.1))
     policy = folds[-1]["inventory_proxy"]
     dumbbell(["Median order", "Q80 order"], [policy[name]["fill_rate"] for name in ("raw", "raw_quantile")],
              [policy[name]["fill_rate"] for name in ("recovered", "quantile")],
-             "Service levels on the official holdout", "Like-for-like comparison of order targets · in-stock evaluation cohort",
-             pair_legend, "Simulated fill rate · higher is better", output, "fill_rate", percent, (0, 1.12))
+             "Service levels on the official holdout", "Like-for-like comparison of order targets (in-stock evaluation cohort)",
+             pair_legend, "Simulated fill rate (higher is better)", output, "fill_rate", percent, (0, 1.12))
     factor = hypothesis["factorial"]
     dumbbell(["All recorded labels", "In-stock labels only"],
              [factor["all_without"]["mae"], factor["clean_without"]["mae"]],
              [factor["all_with"]["mae"], factor["clean_with"]["mae"]],
-             "Stockout history × training-label selection", "2×2 controlled GBDT ablation · December 2026 research extension",
-             ("Without stockout history", "With stockout history"), "MAE · lower is better · zoomed axis",
+             "Stockout history × training-label selection", "2×2 controlled GBDT ablation (December 2026 research extension)",
+             ("Without stockout history", "With stockout history"), "MAE (lower is better; zoomed axis)",
              output, "label_ablation", lambda x: f"{x:.3f}", (.40, .53))
     forest(hypothesis["tests"], output)
 

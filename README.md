@@ -2,9 +2,11 @@
 
 **Stockout-aware demand forecasting and replenishment**
 
-A research-driven retail data science project using Dingdong's **FreshRetailNet-LT**, released February 2026. Independent portfolio project; no affiliation with Ozon or access to its data.
+## About
 
-**64,116 observations · 400 store–product series · 307 holdout store clusters · 2,800 next-day test forecasts**
+StockSense is a reproducible retail data science project that investigates hidden demand during stockouts and translates probabilistic sales forecasts into inventory replenishment decisions. It uses Dingdong's **FreshRetailNet-LT**, released in February 2026, with a Python, SQL, PySpark, Airflow, Hadoop and C++ pipeline. This is an independent portfolio project; it is not affiliated with Ozon and does not use its data.
+
+The experiment covers **64,116 observations** across **400 store–product series**, with **307 holdout store clusters** and **2,800 next-day test forecasts**.
 
 ## Research question
 
