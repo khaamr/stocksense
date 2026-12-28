@@ -139,7 +139,12 @@ Use a new output directory for each run. Hadoop-compatible HDFS URIs can replace
 
 Install Airflow 2.11 using its Python-version constraints and configure `STOCKSENSE_ROOT` to the project path. Load `dags/stocksense_dag.py`; trigger the five-stage `stocksense_backtest` DAG. Set `STOCKSENSE_FEATURE_ENGINE=spark` to use the Spark feature path; SQLite is the default.
 
-Open [eda.ipynb](notebooks/eda.ipynb) in JupyterLab or JupyterHub after the pipeline has generated artifacts.
+Open the exploratory notebooks in JupyterLab or JupyterHub:
+
+- [eda.ipynb](notebooks/eda.ipynb): high-level sample summary and rendered report figures (requires generated `artifacts/`)
+- [eda_stockouts_and_features.ipynb](notebooks/eda_stockouts_and_features.ipynb): stockout severity, intraday profiles, calendar associations, and point-in-time feature checks (requires generated `artifacts/`)
+- [eda_forecast_and_cohorts.ipynb](notebooks/eda_forecast_and_cohorts.ipynb): chronological fold metrics, quantile coverage calibration, and city or category cohort monitoring (runs directly on committed `reports/`)
+- [eda_recovery_and_decisions.ipynb](notebooks/eda_recovery_and_decisions.ipynb): artificial censoring by severity, nested hypothesis intervals, shortage versus excess units, and cost-ratio sensitivity (runs directly on committed `reports/`)
 
 ## Research and engineering documentation
 
