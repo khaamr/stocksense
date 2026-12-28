@@ -6,6 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 import numpy as np
 
@@ -131,6 +132,61 @@ def forest(tests, output):
     save(fig, output, "hypotheses")
 
 
+
+def architecture(output):
+    fig, ax = plt.subplots(figsize=(11.6, 4.65))
+    fig.subplots_adjust(left=.025, right=.975, bottom=.06, top=.97)
+    ax.set(xlim=(-.008, 1.008), ylim=(0, 1))
+    ax.axis("off")
+    ax.text(0, .985, "Forecasting and replenishment architecture",
+            fontsize=19, fontweight="semibold", va="top")
+    ax.text(0, .905, "Local backtest and repeatable batch scoring",
+            fontsize=11, color=muted, va="top")
+    ax.text(0, .795, "Apache Airflow DAG", fontsize=12,
+            fontweight="semibold", color=burgundy, va="bottom")
+    ax.plot([0, 1], [.779, .779], color=connector, linewidth=1.2)
+
+    width, gap, y, height = .179, .026, .40, .32
+    stages = [
+        ("Prepare", "FreshRetailNet-LT\nPyArrow + Parquet\nValidate and sample", blue_edge, "#e8eef0"),
+        ("Features", "SQLite / PySpark\nHadoop filesystem\nPoint-in-time SQL", blue_edge, "#e8eef0"),
+        ("Train & evaluate", "scikit-learn GBDT\nMedian and Q80\nC++17 cost simulation", burgundy, "#eee3e5"),
+        ("Hypotheses", "Paired store bootstrap\nFive contrasts\nSensitivity tests", burgundy, "#eee3e5"),
+        ("Reports", "Monitoring CSV\nPNG / SVG figures\nExperiment metrics", blue_edge, "#e8eef0"),
+    ]
+
+    def panel(x, bottom, w, h, title, body, edge, fill, title_size=12.8):
+        patch = FancyBboxPatch((x, bottom), w, h, boxstyle="round,pad=0.005,rounding_size=0.012",
+                               edgecolor=edge, facecolor=fill, linewidth=1.1)
+        ax.add_patch(patch)
+        ax.text(x + .011, bottom + h - .038, title, fontsize=title_size,
+                fontweight="semibold", color=edge, va="top")
+        ax.text(x + .011, bottom + h - .112, body, fontsize=10.4,
+                linespacing=1.5, color=ink, va="top")
+
+    def arrow(start, end):
+        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=11,
+                                    linewidth=1.3, color=muted, shrinkA=0, shrinkB=0))
+
+    for idx, (title, body, edge, fill) in enumerate(stages):
+        x = idx * (width + gap)
+        panel(x, y, width, height, title, body, edge, fill)
+        if idx < len(stages) - 1:
+            arrow((x + width + .007, y + height / 2),
+                  (x + width + gap - .007, y + height / 2))
+
+    lower_y, lower_h = .055, .23
+    panel(.05, lower_y, .335, lower_h, "Exploratory analysis",
+          "Jupyter / JupyterHub (sample and feature data)", blue_edge, cream)
+    panel(.425, lower_y, .36, lower_h, "Batch scoring",
+          "Saved models + features → order targets CSV", burgundy, cream)
+    arrow((width + gap + width / 2, y - .007), (width + gap + width / 2, lower_y + lower_h + .008))
+    arrow((2 * (width + gap) + width / 2, y - .007),
+          (2 * (width + gap) + width / 2, lower_y + lower_h + .008))
+    save(fig, output, "architecture")
+
+
+
 def render(metrics_path, hypotheses_path, output):
     metric = json.loads(metrics_path.read_text())
     hypothesis = json.loads(hypotheses_path.read_text())
@@ -167,6 +223,7 @@ def render(metrics_path, hypotheses_path, output):
              ("Without stockout history", "With stockout history"), "MAE (lower is better; zoomed axis)",
              output, "label_ablation", lambda x: f"{x:.3f}", (.40, .53))
     forest(hypothesis["tests"], output)
+    architecture(output)
 
 
 def main():

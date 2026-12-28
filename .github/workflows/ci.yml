@@ -12,4 +12,4 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m compileall -q stocksense spark dags
       - run: python -m stocksense.visualize --metrics reports/metrics.json --hypotheses reports/hypotheses.json --output /tmp/stocksense-figures
-      - run: test "$(find /tmp/stocksense-figures -name '*.png' | wc -l)" -eq 6
+      - run: test "$(find /tmp/stocksense-figures -name '*.png' | wc -l)" -eq 7

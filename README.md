@@ -4,7 +4,7 @@
 
 ## About
 
-StockSense is a reproducible retail data science project that investigates hidden demand during stockouts and translates probabilistic sales forecasts into inventory replenishment decisions. It uses Dingdong's **FreshRetailNet-LT**, released in February 2026, with a Python, SQL, PySpark, Airflow, Hadoop and C++ pipeline. This is an independent portfolio project; it is not affiliated with Ozon and does not use its data.
+StockSense is a reproducible retail data science project that investigates hidden demand during stockouts and translates probabilistic sales forecasts into inventory replenishment decisions. It uses Dingdong's [**FreshRetailNet-LT v1.0**](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-LT), released in February 2026 (CC BY 4.0), with a Python, SQL, PySpark, Airflow, Hadoop and C++ pipeline. This is an independent portfolio project; it is not affiliated with Ozon and does not use its data.
 
 The experiment covers **64,116 observations** across **400 store–product series**, with **307 holdout store clusters** and **2,800 next-day test forecasts**.
 
@@ -87,15 +87,11 @@ The [full research review](docs/research.md) also discusses capacity-informed fo
 | Monitoring | pandas, NumPy, Matplotlib | Store/category/promotion/history diagnostics, six reproducible figures |
 | Engineering | Git, Bash, JSON, YAML, GitHub Actions | Six unit checks passed, CI workflow defined |
 
-```mermaid
-flowchart LR
-  A[FreshRetailNet-LT parquet] --> B[Validation and deterministic sampling]
-  B --> C[SQLite or Spark SQL features]
-  C --> D[GBDT median and Q80 forecasts]
-  D --> E[C++ newsvendor simulation]
-  E --> F[Hypotheses and monitoring]
-  F --> G[PNG and SVG figures]
-```
+## Architecture
+
+![StockSense architecture: five-stage Airflow pipeline and batch scoring](reports/figures/architecture.png)
+
+The five-stage Airflow DAG runs preparation, feature engineering, training and policy evaluation, hypothesis testing, and report generation. Batch scoring reuses feature and model artifacts independently of the backtest.
 
 Hadoop/HDFS integration is filesystem-compatible; the measured Spark parity run uses the Hadoop local filesystem. JupyterHub is a hosting environment for the supplied notebooks, not a deployed service. A live Airflow scheduler and GitHub-hosted CI are not claimed.
 
@@ -153,7 +149,6 @@ Open [eda.ipynb](notebooks/eda.ipynb) in JupyterLab or JupyterHub after the pipe
 - [Experiment report](reports/experiment.md)
 - [Raw metrics](reports/metrics.json) and [monitoring](reports/monitoring.csv)
 
-## Data attribution and limitations
+## Limitations
 
-Dingdong Inc., [FreshRetailNet-LT v1.0](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-LT), released February 2, 2026, CC BY 4.0. Observations are historical and sales quantities are normalized. The original parquet files are not redistributed. The sampled official evaluation cohort favors existing store–SKU pairs, not true cold starts. Planned promo indicators are assumed available at prediction time. Real censored demand, physical stock levels, warehouse lead times, actual business costs and customer substitution are not identified by these data.
-
+Historical, normalized sales are evaluated on existing store–SKU pairs; true latent demand and cold-start performance remain unverified. Promotions are assumed known in advance. Inventory costs are simulated, and the data lack physical stock, lead times and substitution information.
